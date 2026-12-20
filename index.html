@@ -91,6 +91,20 @@
       background: rgba(6, 8, 15, 0.92);
     }
 
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      color: var(--body);
+      font-size: 0.75rem;
+      text-decoration: none;
+    }
+    .source-link:hover { background: var(--surface); color: var(--text); }
+
     .header-inner {
       display: flex;
       flex-wrap: wrap;
@@ -540,10 +554,13 @@
         <i data-lucide="scan-line" aria-hidden="true"></i>
         <span>Token Pruning Sandbox</span>
       </div>
-      <span class="badge">
-        <i data-lucide="flask-conical" aria-hidden="true"></i>
-        Synthetic teaching model
-      </span>
+      <div class="header-controls">
+        <span class="badge">
+          <i data-lucide="flask-conical" aria-hidden="true"></i>
+          Synthetic teaching model
+        </span>
+        <a data-source-link href="https://github.com/skwritesstuff/token-pruning-sandbox" target="_blank" rel="noopener noreferrer" class="source-link">View Source on GitHub ↗</a>
+      </div>
     </div>
   </header>
 
@@ -675,8 +692,10 @@ throughput   = 1000 / latency</code>
   <footer class="site-footer">
     <p>Token Pruning &amp; Latency Simulator · Synthetic teaching model, not live GPU benchmarks.</p>
     <p><a href="https://skwritesstuff.github.io/school-or-work/">School or Work</a></p>
+    <p><a data-source-link href="https://github.com/skwritesstuff/token-pruning-sandbox" target="_blank" rel="noopener noreferrer">View Source on GitHub ↗</a></p>
   </footer>
 
+  <script src="./assets/source-links.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous"></script>
   <script>
