@@ -1,5 +1,17 @@
 # Token Pruning & Latency Simulator
 
+## Part of AI Path Toolkit
+
+Three free, browser-only tools for career decisions, graduate applications and AI experimentation. [Explore the toolkit on Seamus.online](https://seamus.online/#ai-path).
+
+| Purpose | Tool | What it helps with |
+| --- | --- | --- |
+| **Decide** | [School or Work](https://skwritesstuff.github.io/school-or-work/) · [Source](https://github.com/skwritesstuff/school-or-work) | Compare postgraduate study and industry using priorities, experience and opportunity-cost math. |
+| **Plan** | [AI Grad Planner](https://skwritesstuff.github.io/ai-grad-planner/) · [Source](https://github.com/skwritesstuff/ai-grad-planner) | Research programs and faculty, draft application materials, and organize next steps. |
+| **Explore** | [Token Pruning Sandbox](https://skwritesstuff.github.io/token-pruning-sandbox/) · [Source](https://github.com/skwritesstuff/token-pruning-sandbox) | Explore synthetic AI performance trade-offs; no live benchmarks or model inference. |
+
+Each app highlights its current place in the toolkit and links to both siblings. Sibling links open in new tabs to keep current drafts open; no profile text, notes or settings are transferred between tools. Each repository retains its own release and application logic. The common GitHub topic is [`ai-path-toolkit`](https://github.com/topics/ai-path-toolkit).
+
 An interactive conceptual explainer of multimodal video-AI latency, VRAM, and quality trade-offs.
 
 **This is a synthetic teaching model, not live GPU benchmarks.** Latency, VRAM, throughput, PSNR, the token-retention grid, and the chart all come from invented formulas that run in the browser. No model inference, dataset evaluation, hardware measurement, or API call takes place.

@@ -548,6 +548,7 @@
       * { transition: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/toolkit.css">
 </head>
 <body>
   <header class="site-header">
@@ -565,6 +566,14 @@
       </div>
     </div>
   </header>
+  <nav class="ai-toolkit-nav" aria-label="AI Path Toolkit">
+    <a class="ai-toolkit-brand" href="https://seamus.online/#ai-path" target="_blank" rel="noopener noreferrer">AI Path Toolkit<span>Free · Browser-only</span></a>
+    <div class="ai-toolkit-tabs">
+      <a class="ai-toolkit-tab" href="https://skwritesstuff.github.io/school-or-work/" target="_blank" rel="noopener noreferrer"><small>Decide</small><strong>School or Work</strong></a>
+      <a class="ai-toolkit-tab" href="https://skwritesstuff.github.io/ai-grad-planner/" target="_blank" rel="noopener noreferrer"><small>Plan</small><strong>AI Grad Planner</strong></a>
+      <span class="ai-toolkit-tab" aria-current="page"><small>Explore</small><strong>Token Pruning Sandbox</strong></span>
+    </div>
+  </nav>
 
   <noscript><p>Enable JavaScript to use the sliders, quantization toggles, token grid, metric cards, and trade-off chart.</p></noscript>
 
@@ -692,8 +701,26 @@ throughput   = 1000 / latency</code>
   </main>
 
   <footer class="site-footer">
+    <section class="ai-toolkit-related" aria-labelledby="ai-toolkit-related-title">
+      <div class="ai-toolkit-related-head"><div><h2 id="ai-toolkit-related-title" class="ai-toolkit-heading">Explore the AI Path Toolkit</h2><p class="ai-toolkit-intro">Three free, browser-only tools. Choose what helps next.</p></div><a class="ai-toolkit-hub" href="https://seamus.online/#ai-path" target="_blank" rel="noopener noreferrer">Toolkit overview ↗</a></div>
+      <div class="ai-toolkit-cards">
+        <a class="ai-toolkit-card" href="https://skwritesstuff.github.io/school-or-work/" target="_blank" rel="noopener noreferrer" aria-label="Compare your paths →">
+          <span class="ai-toolkit-phase">Decide</span>
+          <h3 class="ai-toolkit-card-title">School or Work</h3>
+          <p class="ai-toolkit-card-copy">Compare postgraduate study and industry with your priorities, experience and opportunity-cost math.</p>
+          <span class="ai-toolkit-card-cta">Compare your paths →</span>
+        </a>
+        <a class="ai-toolkit-card" href="https://skwritesstuff.github.io/ai-grad-planner/" target="_blank" rel="noopener noreferrer" aria-label="Open the free admissions planner →">
+          <span class="ai-toolkit-phase">Plan</span>
+          <h3 class="ai-toolkit-card-title">AI Grad Planner</h3>
+          <p class="ai-toolkit-card-copy">Research programs and faculty, draft your statement, and organize application next steps.</p>
+          <span class="ai-toolkit-card-cta">Open the free admissions planner →</span>
+        </a>
+      </div>
+    </section>
+
     <p>Token Pruning &amp; Latency Simulator · Synthetic teaching model, not live GPU benchmarks.</p>
-    <p><a href="https://skwritesstuff.github.io/school-or-work/">School or Work</a></p>
+
     <p><a data-source-link href="https://github.com/skwritesstuff/token-pruning-sandbox" target="_blank" rel="noopener noreferrer">View Source on GitHub ↗</a></p>
   </footer>
 
