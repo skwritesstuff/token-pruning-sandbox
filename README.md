@@ -79,3 +79,11 @@ node --check /tmp/token-pruning-inline.js
 GitHub Pages publishes this repository from the `main` branch, using the repository root (`/`), with HTTPS enforced.
 
 The footer links to [School or Work](https://skwritesstuff.github.io/school-or-work/), where an earlier version of this simulator appeared as a separate technical demo.
+
+## Search indexing setup
+
+The page has a self-referencing canonical URL, plus root-level [`robots.txt`](robots.txt) and [`sitemap.xml`](sitemap.xml) files. Keep these absolute URLs in sync if the repository or hosting address changes.
+
+For Google Search Console, add the URL-prefix property `https://skwritesstuff.github.io/token-pruning-sandbox/` and submit `https://skwritesstuff.github.io/token-pruning-sandbox/sitemap.xml`. Ownership verification and sitemap submission are separate from deployment; no Google verification token is bundled. A verified parent property can auto-verify child properties. Otherwise use the HTML tag or file method shown in your Google account, publish the supplied token, and select **Verify**. See [Google’s verification instructions](https://support.google.com/webmasters/answer/9008080).
+
+GitHub project sites live below a path. Google reads robots rules only at `https://skwritesstuff.github.io/robots.txt`, not at this project's `/robots.txt`. The requested project file is supplied for portability, but direct sitemap submission is the reliable setup step for this deployment. See [Google’s robots.txt scope rules](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec). Search indexing is not guaranteed by these files.
