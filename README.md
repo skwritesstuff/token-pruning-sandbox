@@ -2,15 +2,15 @@
 
 ## Part of AI Path Toolkit
 
-Three free, browser-only tools for career decisions, graduate applications and AI experimentation. [Explore all three repositories on GitHub](https://github.com/topics/ai-path-toolkit).
+Three free, browser-only tools for career decisions, enterprise AI cost planning and AI experimentation. [Explore all three repositories on GitHub](https://github.com/topics/ai-path-toolkit).
 
 | Purpose | Tool | What it helps with |
 | --- | --- | --- |
 | **Decide** | [School or Work](https://skwritesstuff.github.io/school-or-work/) · [Source](https://github.com/skwritesstuff/school-or-work) | Compare postgraduate study and industry using priorities, experience and opportunity-cost math. |
-| **Plan** | [AI Grad Planner](https://skwritesstuff.github.io/ai-grad-planner/) · [Source](https://github.com/skwritesstuff/ai-grad-planner) | Research programs and faculty, draft application materials, and organize next steps. |
+| **Forecast** | [Enterprise AI Consumption Forecaster](https://skwritesstuff.github.io/enterprise-ai-consumption-forecaster/) · [Source](https://github.com/skwritesstuff/enterprise-ai-consumption-forecaster) | Model annual commit drawdown, usage-spike overage and mid-term restructures for enterprise AI deals. |
 | **Explore** | [Token Pruning Sandbox](https://skwritesstuff.github.io/token-pruning-sandbox/) · [Source](https://github.com/skwritesstuff/token-pruning-sandbox) | Explore synthetic AI performance trade-offs; no live benchmarks or model inference. |
 
-Each app highlights its current place in the toolkit and links to both siblings. Sibling links open in new tabs to keep current drafts open; no profile text, notes or settings are transferred between tools. Each repository retains its own release and application logic. The common GitHub topic is [`ai-path-toolkit`](https://github.com/topics/ai-path-toolkit).
+Each app links to both siblings. School or Work and Token Pruning Sandbox share a toolkit bar that highlights the current app and opens siblings in new tabs to keep current drafts open; the forecaster links to both from its footer; no profile text, notes or settings are transferred between tools. Each repository retains its own release and application logic. The common GitHub topic is [`ai-path-toolkit`](https://github.com/topics/ai-path-toolkit).
 
 An interactive conceptual explainer of multimodal video-AI latency, VRAM, and quality trade-offs.
 
@@ -23,7 +23,7 @@ Live site: [https://skwritesstuff.github.io/token-pruning-sandbox/](https://skwr
 - **Token pruning ratio:** 0% (dense) to 85% pruned. The default is 65%.
 - **Hypothetical temporal window:** 16 to 128 frames, in steps of 16. The default is 64 frames.
 - **Precision:** FP16, INT8, or FP4. The default is INT8.
-- **Token-retention grid:** a 16×10 canvas. Cyan cells are retained tokens, and dark cells are pruned tokens. The pattern is illustrative; it is not a measured attention map.
+- **Token-retention grid:** a 16×10 canvas. Mint cells are retained tokens, and dark cells are pruned tokens. The pattern is illustrative; it is not a measured attention map.
 - **Metric cards:** synthetic latency, synthetic PSNR, synthetic VRAM, and synthetic throughput.
 - **Pareto trade-off chart:** a Chart.js line chart with latency on the left axis and PSNR on the right axis, across pruning ratios at the current window and precision.
 - **Model assumptions and limits:** a collapsible drawer with the formulas and the limits of the model.

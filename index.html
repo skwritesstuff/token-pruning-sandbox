@@ -20,28 +20,28 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Token Pruning &amp; Latency Simulator. Multimodal video AI latency, VRAM, and quality trade-offs. Synthetic teaching model, not live GPU benchmarks.">
+  <meta property="og:image:alt" content="Token Pruning &amp; Latency Simulator. Synthetic teaching model. Multimodal video AI: latency, VRAM and quality trade-offs. Not live GPU benchmarks.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Token Pruning &amp; Latency Simulator">
   <meta name="twitter:description" content="Explore how token pruning, temporal window, and quantization change synthetic latency, VRAM, and quality in multimodal video AI. A synthetic teaching model, not live GPU benchmarks.">
   <meta name="twitter:image" content="https://skwritesstuff.github.io/token-pruning-sandbox/assets/og-preview.png">
-  <meta name="twitter:image:alt" content="Token Pruning &amp; Latency Simulator. Multimodal video AI latency, VRAM, and quality trade-offs. Synthetic teaching model, not live GPU benchmarks.">
-  <meta name="theme-color" content="#06080f">
+  <meta name="twitter:image:alt" content="Token Pruning &amp; Latency Simulator. Synthetic teaching model. Multimodal video AI: latency, VRAM and quality trade-offs. Not live GPU benchmarks.">
+  <meta name="theme-color" content="#142B26">
 
   <style>
     :root {
       color-scheme: dark;
-      --bg: #06080f;
-      --panel: rgba(15, 23, 42, 0.75);
-      --surface: #0f172a;
-      --border: #1e293b;
+      --bg: #142B26;
+      --panel: rgba(26, 53, 48, 0.75);
+      --surface: #1A3530;
+      --border: #2C5048;
       --line: rgba(255, 255, 255, 0.08);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --body: #cbd5e1;
-      --cyan: #67e8f9;
-      --cyan-strong: #22d3ee;
-      --indigo: #a5b4fc;
+      --text: #F6F4EE;
+      --muted: #A9BCB4;
+      --body: #C3D9D1;
+      --cyan: #82D2C4;
+      --cyan-strong: #82D2C4;
+      --indigo: #E8B45A;
     }
 
     * { box-sizing: border-box; }
@@ -54,7 +54,7 @@
       display: flex;
       flex-direction: column;
       background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(6, 182, 212, 0.12), transparent 60%),
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(130, 210, 196, 0.12), transparent 60%),
         var(--bg);
       color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -62,7 +62,7 @@
       line-height: 1.5;
     }
 
-    ::selection { background: rgba(6, 182, 212, 0.3); }
+    ::selection { background: rgba(130, 210, 196, 0.3); }
 
     button, input { font: inherit; }
 
@@ -90,7 +90,7 @@
 
     .site-header {
       border-bottom: 1px solid var(--border);
-      background: rgba(6, 8, 15, 0.92);
+      background: rgba(20, 43, 38, 0.92);
     }
 
     .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -132,14 +132,14 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      border: 1px solid #155e75;
+      border: 1px solid #3F6B61;
       border-radius: 999px;
       padding: 0.25rem 0.7rem;
       font-size: 0.68rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--cyan);
-      background: rgba(8, 51, 68, 0.35);
+      background: rgba(31, 82, 73, 0.35);
     }
 
     .badge svg { width: 0.85rem; height: 0.85rem; }
@@ -159,8 +159,8 @@
       position: relative;
       overflow: hidden;
       padding: 1.5rem;
-      border-color: rgba(6, 182, 212, 0.3);
-      background: linear-gradient(90deg, #0f172a, #0b1528, #0f172a);
+      border-color: rgba(130, 210, 196, 0.3);
+      background: linear-gradient(90deg, #1A3530, #1A3530, #1A3530);
     }
 
     .eyebrow {
@@ -194,10 +194,10 @@
       gap: 0.65rem;
       margin: 1.1rem 0 0;
       padding: 0.8rem 1rem;
-      border: 1px solid rgba(21, 94, 117, 0.7);
+      border: 1px solid rgba(63, 107, 97, 0.7);
       border-radius: 0.75rem;
-      background: rgba(8, 51, 68, 0.35);
-      color: #cffafe;
+      background: rgba(31, 82, 73, 0.35);
+      color: #D5F0EA;
       font-size: 0.875rem;
       max-width: 52rem;
     }
@@ -206,7 +206,7 @@
 
     .simulator {
       padding: 1.5rem;
-      border-color: rgba(6, 182, 212, 0.3);
+      border-color: rgba(130, 210, 196, 0.3);
     }
 
     h2 {
@@ -258,7 +258,7 @@
     }
 
     output.cyan { color: var(--cyan); }
-    output.indigo { color: #a5b4fc; }
+    output.indigo { color: #E8B45A; }
 
     input[type="range"] {
       width: 100%;
@@ -267,7 +267,7 @@
     }
 
     #sim-slider-sparsity { accent-color: var(--cyan-strong); }
-    #sim-slider-window { accent-color: #818cf8; }
+    #sim-slider-window { accent-color: #E8B45A; }
 
     .range-ends {
       display: flex;
@@ -301,8 +301,8 @@
       font-size: 0.75rem;
       font-weight: 600;
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      border: 1px solid #334155;
-      background: #1e293b;
+      border: 1px solid #3F6B61;
+      background: #2C5048;
       color: var(--muted);
       cursor: pointer;
       transition: background-color 0.15s, color 0.15s, border-color 0.15s;
@@ -311,9 +311,9 @@
     .sim-quant-btn:hover { color: #fff; }
 
     .sim-quant-btn[aria-pressed="true"] {
-      background: #083344;
+      background: #1F5249;
       color: var(--cyan);
-      border-color: #155e75;
+      border-color: #3F6B61;
     }
 
     .grid-label {
@@ -374,7 +374,7 @@
       color: var(--muted);
     }
 
-    .metric-label svg { width: 0.9rem; height: 0.9rem; color: #64748b; }
+    .metric-label svg { width: 0.9rem; height: 0.9rem; color: #7C958C; }
 
     .metric-value {
       margin-top: 0.25rem;
@@ -401,7 +401,7 @@
       margin: 0;
       font-size: 0.75rem;
       font-weight: 700;
-      color: #e2e8f0;
+      color: #F6F4EE;
     }
 
     .chart-box {
@@ -413,7 +413,7 @@
     .chart-fallback {
       display: none;
       margin: 0.75rem 0 0;
-      color: #fde68a;
+      color: #F0CE93;
       font-size: 0.75rem;
     }
 
@@ -444,9 +444,9 @@
       margin-top: 0.75rem;
       padding: 0.7rem 0.85rem;
       border-radius: 0.5rem;
-      background: #020617;
+      background: #102B26;
       border: 1px solid var(--border);
-      color: #e2e8f0;
+      color: #F6F4EE;
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.7rem;
       overflow-x: auto;
@@ -502,32 +502,32 @@
       padding: 1.5rem 1rem;
       text-align: center;
       font-size: 0.75rem;
-      color: #64748b;
+      color: #7C958C;
     }
 
     .site-footer p { margin: 0; }
     .site-footer p + p { margin-top: 0.45rem; }
 
     .site-footer a {
-      color: #64748b;
+      color: #7C958C;
       text-decoration: underline;
-      text-decoration-color: rgba(100, 116, 139, 0.45);
+      text-decoration-color: rgba(124, 149, 140, 0.45);
       text-underline-offset: 3px;
     }
 
-    .site-footer a:hover { color: #cbd5e1; }
+    .site-footer a:hover { color: #C3D9D1; }
 
     noscript p {
       margin: 1rem auto 0;
       max-width: 80rem;
       padding: 0 1rem;
-      color: #fde68a;
+      color: #F0CE93;
       font-size: 0.875rem;
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #090d16; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+    ::-webkit-scrollbar-track { background: #102B26; }
+    ::-webkit-scrollbar-thumb { background: #2C5048; border-radius: 3px; }
 
     @media (min-width: 640px) {
       .wrap { padding-left: 2rem; padding-right: 2rem; }
@@ -549,6 +549,7 @@
     }
   </style>
   <link rel="stylesheet" href="./assets/toolkit.css">
+  <link rel="stylesheet" href="./assets/brand.css">
 </head>
 <body>
   <header class="site-header">
@@ -570,7 +571,7 @@
     <a class="ai-toolkit-brand" href="https://github.com/topics/ai-path-toolkit" target="_blank" rel="noopener noreferrer">AI Path Toolkit<span>Free · Browser-only</span></a>
     <div class="ai-toolkit-tabs">
       <a class="ai-toolkit-tab" href="https://skwritesstuff.github.io/school-or-work/" target="_blank" rel="noopener noreferrer"><small>Decide</small><strong>School or Work</strong></a>
-      <a class="ai-toolkit-tab" href="https://skwritesstuff.github.io/ai-grad-planner/" target="_blank" rel="noopener noreferrer"><small>Plan</small><strong>AI Grad Planner</strong></a>
+      <a class="ai-toolkit-tab" href="https://skwritesstuff.github.io/enterprise-ai-consumption-forecaster/" target="_blank" rel="noopener noreferrer"><small>Forecast</small><strong>Enterprise AI Forecaster</strong></a>
       <span class="ai-toolkit-tab" aria-current="page"><small>Explore</small><strong>Token Pruning Sandbox</strong></span>
     </div>
   </nav>
@@ -631,7 +632,7 @@
             <div class="grid-frame">
               <canvas id="canvas-attention-grid" width="220" height="140" role="img" aria-label="Synthetic token retention pattern, not a measured attention map"></canvas>
             </div>
-            <p class="hint">Cyan marks retained tokens; dark cells mark pruned tokens.</p>
+            <p class="hint">Mint marks retained tokens; dark cells mark pruned tokens.</p>
           </div>
         </div>
 
@@ -710,11 +711,11 @@ throughput   = 1000 / latency</code>
           <p class="ai-toolkit-card-copy">Compare postgraduate study and industry with your priorities, experience and opportunity-cost math.</p>
           <span class="ai-toolkit-card-cta">Compare your paths →</span>
         </a>
-        <a class="ai-toolkit-card" href="https://skwritesstuff.github.io/ai-grad-planner/" target="_blank" rel="noopener noreferrer" aria-label="Open the free admissions planner →">
-          <span class="ai-toolkit-phase">Plan</span>
-          <h3 class="ai-toolkit-card-title">AI Grad Planner</h3>
-          <p class="ai-toolkit-card-copy">Research programs and faculty, draft your statement, and organize application next steps.</p>
-          <span class="ai-toolkit-card-cta">Open the free admissions planner →</span>
+        <a class="ai-toolkit-card" href="https://skwritesstuff.github.io/enterprise-ai-consumption-forecaster/" target="_blank" rel="noopener noreferrer" aria-label="Model an enterprise AI commitment →">
+          <span class="ai-toolkit-phase">Forecast</span>
+          <h3 class="ai-toolkit-card-title">Enterprise AI Consumption Forecaster</h3>
+          <p class="ai-toolkit-card-copy">Forecast annual commit drawdown, usage-spike overage and mid-term restructures for enterprise AI deals.</p>
+          <span class="ai-toolkit-card-cta">Model an enterprise AI commitment →</span>
         </a>
       </div>
     </section>
@@ -757,8 +758,8 @@ throughput   = 1000 / latency</code>
           data: {
             labels: [],
             datasets: [
-              { label: 'Synthetic latency (ms)', data: [], borderColor: '#22d3ee', backgroundColor: 'rgba(6,182,212,0.1)', yAxisID: 'y', tension: 0.2, pointRadius: 3 },
-              { label: 'Synthetic PSNR (dB)', data: [], borderColor: '#a5b4fc', backgroundColor: 'transparent', yAxisID: 'y1', borderDash: [4, 4], tension: 0.2, pointRadius: 3 }
+              { label: 'Synthetic latency (ms)', data: [], borderColor: '#82D2C4', backgroundColor: 'rgba(130,210,196,0.1)', yAxisID: 'y', tension: 0.2, pointRadius: 3 },
+              { label: 'Synthetic PSNR (dB)', data: [], borderColor: '#E8B45A', backgroundColor: 'transparent', yAxisID: 'y1', borderDash: [4, 4], tension: 0.2, pointRadius: 3 }
             ]
           },
           options: {
@@ -766,11 +767,11 @@ throughput   = 1000 / latency</code>
             maintainAspectRatio: false,
             animation: false,
             scales: {
-              x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { size: 10 } }, title: { display: true, text: 'Synthetic pruning setting', color: '#94a3b8' } },
-              y: { type: 'linear', position: 'left', grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#22d3ee', font: { size: 10 } }, title: { display: true, text: 'Synthetic latency (ms)', color: '#22d3ee' } },
-              y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#a5b4fc', font: { size: 10 } }, title: { display: true, text: 'Synthetic PSNR (dB)', color: '#a5b4fc' } }
+              x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#A9BCB4', font: { size: 10 } }, title: { display: true, text: 'Synthetic pruning setting', color: '#A9BCB4' } },
+              y: { type: 'linear', position: 'left', grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#82D2C4', font: { size: 10 } }, title: { display: true, text: 'Synthetic latency (ms)', color: '#82D2C4' } },
+              y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#E8B45A', font: { size: 10 } }, title: { display: true, text: 'Synthetic PSNR (dB)', color: '#E8B45A' } }
             },
-            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 }, boxWidth: 12 } } }
+            plugins: { legend: { labels: { color: '#C3D9D1', font: { size: 10 }, boxWidth: 12 } } }
           }
         });
       }
@@ -795,7 +796,7 @@ throughput   = 1000 / latency</code>
         const cellH = canvas.height / rows;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         cells.forEach(function (cell, index) {
-          ctx.fillStyle = index < pruneCount ? '#080c14' : 'rgba(6,182,212,' + Math.min(0.95, 0.3 + cell.salience * 0.6) + ')';
+          ctx.fillStyle = index < pruneCount ? '#102B26' : 'rgba(130,210,196,' + Math.min(0.95, 0.3 + cell.salience * 0.6) + ')';
           ctx.fillRect(cell.col * cellW, cell.row * cellH, cellW - 1, cellH - 1);
         });
         canvas.setAttribute('role', 'img');
