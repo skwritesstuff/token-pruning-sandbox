@@ -52,7 +52,7 @@ The page includes a short card that connects broadcast and streaming practice, i
 | File | Purpose |
 | --- | --- |
 | `index.html` | The standalone app, including its styles and simulator script. |
-| `assets/og-preview.png` | 1200×630 dark-theme OpenGraph and Twitter preview image. |
+| `assets/og-preview.png` | 1200×630 OpenGraph and Twitter preview image: kept tokens form a play button. |
 | `assets/favicon.svg` | Site icon. |
 | `.gitignore` | Excludes local files, dependencies, logs, and environment files. |
 
