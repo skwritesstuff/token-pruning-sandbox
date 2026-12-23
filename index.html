@@ -41,7 +41,8 @@
       --body: #C3D9D1;
       --cyan: #82D2C4;
       --cyan-strong: #82D2C4;
-      --indigo: #E8B45A;
+      --gold: #E8B45A;
+      --lilac: #BBA6F5;
     }
 
     * { box-sizing: border-box; }
@@ -132,14 +133,14 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      border: 1px solid #3F6B61;
+      border: 1px solid #7F6BC4;
       border-radius: 999px;
       padding: 0.25rem 0.7rem;
       font-size: 0.68rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(31, 82, 73, 0.35);
+      color: var(--lilac);
+      background: rgba(187, 166, 245, 0.1);
     }
 
     .badge svg { width: 0.85rem; height: 0.85rem; }
@@ -169,7 +170,7 @@
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--cyan);
+      color: var(--lilac);
     }
 
     h1 {
@@ -258,7 +259,7 @@
     }
 
     output.cyan { color: var(--cyan); }
-    output.indigo { color: #E8B45A; }
+    output.gold { color: var(--gold); }
 
     input[type="range"] {
       width: 100%;
@@ -267,7 +268,7 @@
     }
 
     #sim-slider-sparsity { accent-color: var(--cyan-strong); }
-    #sim-slider-window { accent-color: #E8B45A; }
+    #sim-slider-window { accent-color: var(--gold); }
 
     .range-ends {
       display: flex;
@@ -303,7 +304,7 @@
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       border: 1px solid #3F6B61;
       background: #2C5048;
-      color: var(--muted);
+      color: var(--body);
       cursor: pointer;
       transition: background-color 0.15s, color 0.15s, border-color 0.15s;
     }
@@ -311,9 +312,9 @@
     .sim-quant-btn:hover { color: #fff; }
 
     .sim-quant-btn[aria-pressed="true"] {
-      background: #1F5249;
-      color: var(--cyan);
-      border-color: #3F6B61;
+      background: #352F57;
+      color: var(--lilac);
+      border-color: #7F6BC4;
     }
 
     .grid-label {
@@ -383,6 +384,9 @@
       color: var(--cyan);
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
+
+    .metric.memory .metric-value { color: var(--gold); }
+    .metric.quality .metric-value { color: var(--lilac); }
 
     .metric-note {
       margin: 0.25rem 0 0;
@@ -457,8 +461,6 @@
       padding: 1.5rem;
     }
 
-    .enterprise .eyebrow { color: var(--indigo); }
-
     .enterprise-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -488,7 +490,7 @@
       flex: none;
     }
 
-    .enterprise-item:nth-child(2) h3 svg { color: var(--indigo); }
+    .enterprise-item:nth-child(2) h3 svg { color: var(--lilac); }
 
     .enterprise-item p {
       margin: 0.55rem 0 0;
@@ -612,7 +614,7 @@
           <div class="control">
             <div class="control-head">
               <label for="sim-slider-window">Hypothetical temporal window</label>
-              <output id="sim-window-val" for="sim-slider-window" class="mono indigo">64 frames</output>
+              <output id="sim-window-val" for="sim-slider-window" class="mono gold">64 frames</output>
             </div>
             <input id="sim-slider-window" type="range" min="16" max="128" step="16" value="64" aria-describedby="window-range">
             <div class="range-ends" id="window-range"><span>16 frames</span><span>128 frames</span></div>
@@ -643,12 +645,12 @@
               <div id="metric-latency" class="metric-value">— ms</div>
               <p id="metric-latency-delta" class="metric-note">Synthetic comparison</p>
             </div>
-            <div class="metric">
+            <div class="metric quality">
               <p class="metric-label"><i data-lucide="image" aria-hidden="true"></i>Synthetic PSNR</p>
               <div id="metric-psnr" class="metric-value">— dB</div>
               <p class="metric-note">Quality penalty curve</p>
             </div>
-            <div class="metric">
+            <div class="metric memory">
               <p class="metric-label"><i data-lucide="memory-stick" aria-hidden="true"></i>Synthetic VRAM</p>
               <div id="metric-memory" class="metric-value">— GB</div>
               <p id="metric-mem-saved" class="metric-note">Synthetic comparison</p>
@@ -759,7 +761,7 @@ throughput   = 1000 / latency</code>
             labels: [],
             datasets: [
               { label: 'Synthetic latency (ms)', data: [], borderColor: '#82D2C4', backgroundColor: 'rgba(130,210,196,0.1)', yAxisID: 'y', tension: 0.2, pointRadius: 3 },
-              { label: 'Synthetic PSNR (dB)', data: [], borderColor: '#E8B45A', backgroundColor: 'transparent', yAxisID: 'y1', borderDash: [4, 4], tension: 0.2, pointRadius: 3 }
+              { label: 'Synthetic PSNR (dB)', data: [], borderColor: '#BBA6F5', backgroundColor: 'transparent', yAxisID: 'y1', borderDash: [4, 4], tension: 0.2, pointRadius: 3 }
             ]
           },
           options: {
@@ -769,7 +771,7 @@ throughput   = 1000 / latency</code>
             scales: {
               x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#A9BCB4', font: { size: 10 } }, title: { display: true, text: 'Synthetic pruning setting', color: '#A9BCB4' } },
               y: { type: 'linear', position: 'left', grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#82D2C4', font: { size: 10 } }, title: { display: true, text: 'Synthetic latency (ms)', color: '#82D2C4' } },
-              y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#E8B45A', font: { size: 10 } }, title: { display: true, text: 'Synthetic PSNR (dB)', color: '#E8B45A' } }
+              y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#BBA6F5', font: { size: 10 } }, title: { display: true, text: 'Synthetic PSNR (dB)', color: '#BBA6F5' } }
             },
             plugins: { legend: { labels: { color: '#C3D9D1', font: { size: 10 }, boxWidth: 12 } } }
           }
